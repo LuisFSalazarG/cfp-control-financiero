@@ -1,8 +1,8 @@
 # Contrato REST — Sprint 3
 
-**Proyecto:** Control Financiero Personal — MVP  
-**Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP  
-**Versión del contrato:** 0.3.0  
+**Proyecto:** Control Financiero Personal — MVP
+**Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP
+**Versión del contrato:** 0.3.0
 **Alcance:** backend, sin frontend.
 
 ## Convenciones
@@ -19,6 +19,9 @@
 - `409` significa conflicto por un correo o cédula ya registrados.
 - `422` se reserva para una categoría o referencia semánticamente inválida.
 - Las consultas siempre filtran por el usuario autenticado.
+- En los endpoints con `desde` y `hasta`, el rango es inclusivo. Ambos valores
+  se omiten juntos para consultar el mes actual o se envían juntos para
+  consultar un rango específico. Enviar solo uno de los dos responde `400`.
 
 ## 1. Usuarios — CFP-9 / RF-01
 
@@ -185,6 +188,7 @@ Mantiene la respuesta general del Sprint 2 y agrega el estado por categoría.
   "alertasActivas": [
     {
       "nivel": 70,
+      "porcentajeGastado": 70.0,
       "categoria": "ENTRETENIMIENTO",
       "mes": 11,
       "anio": 2026,

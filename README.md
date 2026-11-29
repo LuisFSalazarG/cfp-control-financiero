@@ -58,6 +58,8 @@ la interfaz quedan fuera del alcance acordado con la stakeholder.
 - Criterios de aceptación: [docs/criterios-aceptacion-sprint3.md](docs/criterios-aceptacion-sprint3.md).
 - Contrato de API: [docs/contrato-sprint3.md](docs/contrato-sprint3.md).
 - Guion de demo: [docs/guion-demo-sprint3.md](docs/guion-demo-sprint3.md).
+- Validación funcional: [docs/validacion-producto-sprint3.md](docs/validacion-producto-sprint3.md).
+- Acta de revisión: [docs/acta-revision-sprint3.md](docs/acta-revision-sprint3.md).
 - **Estado:** las funcionalidades anteriores están planificadas; su implementación y pruebas corresponden a CFP-36 y CFP-37.
 - **Fuera del sprint:** CFP-22 (gastos fijos) y CFP-28 (RF-15).
 

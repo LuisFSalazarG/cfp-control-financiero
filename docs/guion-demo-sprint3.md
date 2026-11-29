@@ -1,6 +1,6 @@
 # Guion de demo — Sprint 3
 
-**Duración sugerida:** 8–10 minutos  
+**Duración sugerida:** 8–10 minutos
 **Alcance:** APIs backend; no se presenta frontend.
 
 ## 1. Contexto y alcance — 1 minuto

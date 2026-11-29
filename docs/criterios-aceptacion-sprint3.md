@@ -1,8 +1,8 @@
 # Criterios de aceptación — Sprint 3
 
-**Proyecto:** Control Financiero Personal — MVP  
-**Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP  
-**Fecha:** 24/11/2026  
+**Proyecto:** Control Financiero Personal — MVP
+**Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP
+**Fecha:** 24/11/2026
 **Alcance:** backend, sin frontend.
 
 Este documento define los criterios nuevos CA-21 a CA-25 y deja la
@@ -14,8 +14,8 @@ la API y con usuarios autenticados cuando corresponda.
 ### CA-21 — Registrar usuario (CFP-9 / RF-01)
 
 **Dado** que una persona envía nombre completo, correo, cédula, teléfono y
-contraseña válidos,  
-**cuando** solicita `POST /api/usuarios`,  
+contraseña válidos,
+**cuando** solicita `POST /api/usuarios`,
 **entonces** el sistema crea la cuenta, responde `201 Created` y devuelve los
 datos públicos del usuario sin exponer `contrasenaHash`.
 
@@ -30,8 +30,8 @@ Además:
 ### CA-22 — Registrar ingreso (CFP-13 / RF-02)
 
 **Dado** que el usuario está autenticado y envía un monto mayor que cero,
-fecha válida y una nota opcional,  
-**cuando** solicita `POST /api/ingresos`,  
+fecha válida y una nota opcional,
+**cuando** solicita `POST /api/ingresos`,
 **entonces** el ingreso se guarda asociado al usuario y responde `201 Created`
 con id, monto, fecha, nota y fecha de registro.
 
@@ -43,8 +43,8 @@ Además:
 
 ### CA-23 — Consultar movimientos por fechas (CFP-14 / RF-11)
 
-**Dado** que existen ingresos y gastos de un usuario en varias fechas,  
-**cuando** solicita `GET /api/movimientos?desde=2026-09-01&hasta=2026-09-30`,  
+**Dado** que existen ingresos y gastos de un usuario en varias fechas,
+**cuando** solicita `GET /api/movimientos?desde=2026-09-01&hasta=2026-09-30`,
 **entonces** la respuesta incluye únicamente los movimientos del usuario dentro
 del intervalo inclusivo, identifica cada movimiento como `INGRESO` o `GASTO` y
 devuelve el total del intervalo.
@@ -58,8 +58,8 @@ Además:
 
 ### CA-24 — Consultar datos del Dashboard por rango (CFP-19, CFP-20 y CFP-21)
 
-**Dado** que existen ingresos y gastos del usuario,  
-**cuando** solicita los endpoints de Dashboard con un rango válido,  
+**Dado** que existen ingresos y gastos del usuario,
+**cuando** solicita los endpoints de Dashboard con un rango válido,
 **entonces**:
 
 1. `GET /api/dashboard/resumen` devuelve ingresos, egresos y diferencia exactos
@@ -73,9 +73,9 @@ criterio valida datos para futuras gráficas; no incluye frontend.
 
 ### CA-25 — Presupuesto y alerta por categoría (CFP-39 y CFP-18)
 
-**Dado** que el usuario define un límite positivo para una categoría,  
+**Dado** que el usuario define un límite positivo para una categoría,
 **cuando** el gasto acumulado de esa categoría alcanza o supera el 70 % del
-límite,  
+límite,
 **entonces** `GET /api/presupuestos/alertas` devuelve una alerta de esa
 categoría con nivel, porcentaje y sugerencia.
 
