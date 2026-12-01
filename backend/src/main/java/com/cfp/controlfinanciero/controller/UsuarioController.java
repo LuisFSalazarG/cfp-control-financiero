@@ -1,5 +1,7 @@
 package com.cfp.controlfinanciero.controller;
 
+import com.cfp.controlfinanciero.exception.NotFoundException;
+import java.security.Principal;
 import com.cfp.controlfinanciero.domain.Usuario;
 import com.cfp.controlfinanciero.dto.RegistroUsuarioRequest;
 import com.cfp.controlfinanciero.dto.UsuarioRegistrado;
@@ -40,7 +42,13 @@ public class UsuarioController {
         usuario.setTelefono(solicitud.telefono().strip());
         usuario.setContrasenaHash(encoder.encode(solicitud.contrasena()));
         usuarios.saveAndFlush(usuario);
-        return new UsuarioRegistrado(usuario.getId(), usuario.getCorreo());
+        return UsuarioRegistrado.de(usuario);
+    }
+
+    @GetMapping("/me")
+    public UsuarioRegistrado perfil(Principal principal) {
+        return usuarios.findByCorreo(principal.getName()).map(UsuarioRegistrado::de)
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

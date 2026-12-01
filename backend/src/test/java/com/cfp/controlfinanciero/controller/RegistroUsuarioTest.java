@@ -31,8 +31,16 @@ class RegistroUsuarioTest {
         String correo = "alta@ejemplo.invalid";
         registrar(correo, "cfp9-1").andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber())
-                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$.length()").value(5))
                 .andExpect(jsonPath("$.correo").value(correo));
+        mvc.perform(get("/api/usuarios/me")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/usuarios/me").with(httpBasic(correo, "ClaveDePrueba9")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(5))
+                .andExpect(jsonPath("$.nombreCompleto").value("Prueba Alta"))
+                .andExpect(jsonPath("$.correo").value(correo))
+                .andExpect(jsonPath("$.cedula").value("cfp9-1"))
+                .andExpect(jsonPath("$.telefono").value("3001234567"))
+                .andExpect(jsonPath("$.id").isNumber());
         mvc.perform(get("/api/categorias").with(httpBasic(correo, "ClaveDePrueba9")))
                 .andExpect(status().isOk());
         registrar(correo, "cfp9-2").andExpect(status().isConflict());
