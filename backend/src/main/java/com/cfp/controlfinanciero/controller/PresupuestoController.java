@@ -17,6 +17,9 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
+import java.util.ArrayList;
+import java.time.YearMonth;
+import com.cfp.controlfinanciero.service.ConsultaAlertasCategoria;
 import java.util.Map;
 
 @RestController
@@ -26,7 +29,11 @@ public class PresupuestoController {
     private final PresupuestoService presupuestoService;
     private final UsuarioRepository usuarioRepository;
 
-    public PresupuestoController(PresupuestoService presupuestoService, UsuarioRepository usuarioRepository) {
+    private final ConsultaAlertasCategoria consultaCategorias;
+
+    public PresupuestoController(PresupuestoService presupuestoService, UsuarioRepository usuarioRepository,
+                                 ConsultaAlertasCategoria consultaCategorias) {
+        this.consultaCategorias = consultaCategorias;
         this.presupuestoService = presupuestoService;
         this.usuarioRepository = usuarioRepository;
     }
@@ -65,6 +72,7 @@ public class PresupuestoController {
         List<Alerta> alertas = presupuestoService.obtenerAlertas(usuario.getId());
 
         List<AlertaDTO> alertasDTO = alertas.stream()
+                .filter(a -> a.getAnio() == hoy.getYear() && a.getMes() == hoy.getMonthValue())
                 .map(a -> new AlertaDTO(
                         a.getNivel(),
                         a.getMes(),
@@ -77,7 +85,11 @@ public class PresupuestoController {
 
         Map<String, Object> respuesta = new HashMap<>();
         respuesta.put("porcentajeGastado", porcentaje);
-        respuesta.put("alertasActivas", alertasDTO); // Retornamos los DTOs, no las entidades
+        var porCategoria = consultaCategorias.consultar(usuario, YearMonth.from(hoy));
+        List<Object> activas = new ArrayList<>(alertasDTO);
+        activas.addAll(porCategoria.alertas());
+        respuesta.put("alertasActivas", activas);
+        respuesta.put("categorias", porCategoria.categorias());
 
         return ResponseEntity.ok(respuesta);
     }

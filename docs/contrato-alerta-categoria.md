@@ -16,3 +16,7 @@ Aplicar `db/migraciones/V2_1__alerta_por_categoria.sql` una vez en MySQL despué
 Este objeto se omite si falta el presupuesto, el total sigue por debajo del umbral o el aviso ya se emitió. El gasto y la marca se confirman en una transacción. Los registros concurrentes sobre el mismo presupuesto se serializan al bloquear su fila. Al editar el límite mensual, CFP-39 deberá conservar la fila y su marca de emisión.
 
 El caso CA-05 usa un límite de $200.000. Después de acumular $120.000, un gasto de $20.000 activa el aviso exactamente al 70 %. El presupuesto de otro mes tiene su propia marca.
+
+Aplicar también `V2_2__detalle_alerta_categoria.sql` después de V2_1. Guarda la fecha y el porcentaje originales al emitir. Si el aviso se emitió antes de V2_2, ambos datos históricos se devuelven como null.
+
+`GET /api/presupuestos/alertas` incluye las alertas generales y de categoría del usuario para el mes actual en `alertasActivas`, y sus límites y consumos en `categorias`. Cada alerta nueva de categoría incluye porcentajeGastado, mes, anio y fechaCreacion.

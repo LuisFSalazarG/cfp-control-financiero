@@ -117,9 +117,7 @@ public class GastoService {
 
         GastoResponse res = new GastoResponse();
         if (presupuesto.isPresent() && presupuesto.get().marcarAlertaSiCorresponde(totalCategoria)) {
-            res.setAlertaCategoria(new AlertaCategoriaDTO(codigo, 70,
-                    "Alcanzaste el 70 % de tu presupuesto de " + categoria.getNombre() + ".",
-                    "Revisa los gastos previstos para esta categoría antes de hacer otra compra."));
+            res.setAlertaCategoria(AlertaCategoriaDTO.de(presupuesto.get()));
         }
         res.setMensaje("Gasto registrado");
         res.setId(gasto.getId());
