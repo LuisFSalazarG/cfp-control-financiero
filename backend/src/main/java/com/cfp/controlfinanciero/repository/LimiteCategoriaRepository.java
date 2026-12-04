@@ -46,8 +46,8 @@ public class LimiteCategoriaRepository {
                 .param("codigo", categoria).query(Long.class).optional()
                 .orElseThrow(() -> new UnprocessableException("La categoría no existe"));
         db.sql("""
-                INSERT INTO presupuesto_categoria (usuario_id, categoria_id, mes, anio, monto_limite)
-                VALUES ((SELECT id FROM usuario WHERE correo = :correo), :categoriaId, :mes, :anio, :monto)
+                INSERT INTO presupuesto_categoria (usuario_id, categoria_id, mes, anio, monto_limite, alerta_70_emitida)
+                VALUES ((SELECT id FROM usuario WHERE correo = :correo), :categoriaId, :mes, :anio, :monto, FALSE)
                 ON DUPLICATE KEY UPDATE monto_limite = :monto
                 """).param("correo", correo).param("categoriaId", categoriaId).param("mes", periodo.getMonthValue())
                 .param("anio", periodo.getYear()).param("monto", monto).update();
