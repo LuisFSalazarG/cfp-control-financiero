@@ -3,7 +3,8 @@
 **Responsable:** Luis Eduardo García Vázquez
 **Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP
 **Fecha de preparación:** 26/11/2026
-**Estado:** pendiente de implementación y ejecución funcional
+**Última actualización:** 04/12/2026
+**Estado:** revisión estática avanzada; pendiente de integración en `develop` y de ejecución funcional
 
 ## Alcance de la validación
 
@@ -18,14 +19,14 @@ implementado y probado. El estado actual no constituye aprobación funcional.
 
 | Historia | Criterio | Validación principal | Estado actual |
 |---|---|---|---|
-| CFP-9 | CA-21 | Registro `201`, no exposición de contraseña y rechazo de duplicados | En rama `feature/CFP-9-registro-usuario`, sin PR; revisión estática con 2 diferencias (ver abajo) |
-| CFP-13 | CA-22 / CA-11 | Registro de ingreso `201` y validaciones | Pendiente de implementación |
-| CFP-14 | CA-23 / CA-07 | Ingresos + gastos, rango inclusivo y aislamiento | Pendiente de implementación |
-| CFP-39 | CA-25 | Límite por categoría y cálculo del porcentaje | Pendiente de implementación |
-| CFP-18 | CA-25 / CA-05 | Alerta al 70 % con sugerencia y sin duplicados | En rama `feature/CFP-18-alerta-categoria`, sin PR; revisión estática con 3 diferencias (ver abajo); depende de CFP-39 |
-| CFP-19 | CA-24 / CA-08 | Ingresos, egresos y diferencia exactos por rango | Pendiente de implementación |
-| CFP-20 | CA-24 / CA-14 | Monto y porcentaje por categoría | Pendiente de implementación |
-| CFP-21 | CA-24 / CA-15 | Filtro de fechas en ambas consultas del Dashboard | Pendiente de implementación |
+| CFP-9 | CA-21 | Registro `201`, no exposición de contraseña y rechazo de duplicados | PR #16 aprobado, sin unir. Cumple CA-21 por código (diferencias 1 y 2 corregidas el 01/12). Falta ejecución |
+| CFP-13 | CA-22 / CA-11 | Registro de ingreso `201` y validaciones | **Sin código en ninguna rama (04/12).** Bloquea el MVP (P0) |
+| CFP-14 | CA-23 / CA-07 | Ingresos + gastos, rango inclusivo y aislamiento | PR #20 pendiente de aprobación. Cumple CA-23 por código; depende de la vista `v_movimiento` del PR #18. Falta ejecución |
+| CFP-39 | CA-25 | Límite por categoría y cálculo del porcentaje | **Sin código en ninguna rama (04/12).** Sin él no se pueden crear límites y la alerta de CFP-18 no se dispara |
+| CFP-18 | CA-25 / CA-05 | Alerta al 70 % con sugerencia y sin duplicados | PR #17 aprobado, sin unir. Diferencias 3 y 4 corregidas el 01/12; la 5 sigue abierta. Depende de CFP-39 para disparar alertas. Falta ejecución |
+| CFP-19 | CA-24 / CA-08 | Ingresos, egresos y diferencia exactos por rango | PR #20 pendiente de aprobación. Cumple CA-24 por código. Falta ejecución |
+| CFP-20 | CA-24 / CA-14 | Monto y porcentaje por categoría | PR #20 pendiente de aprobación. Cumple CA-24 por código (0 sin egresos, nunca NaN). Falta ejecución |
+| CFP-21 | CA-24 / CA-15 | Filtro de fechas en ambas consultas del Dashboard | Cubierto por el PR #20 (`desde`/`hasta` en ambos endpoints), aunque el PR no lo nombra. Falta ejecución |
 
 ## Revisión estática de ramas de Backend — 27/11/2026
 
@@ -56,6 +57,52 @@ duplicados por presupuesto mensual, aislamiento por usuario y caso CA-05
 
 **Estado:** ninguna de las dos historias se puede aprobar todavía. Pendiente:
 acuerdo con Backend/Datos, PR hacia `develop`, pruebas en verde y casos de QA.
+
+## Actualización de la revisión estática — 04/12/2026
+
+Misma limitación: se leyó el código en GitHub y no se ejecutó (Maven Central no
+fue accesible desde el entorno de revisión). No constituye validación funcional.
+
+### Estado de las 5 diferencias de CFP-9 y CFP-18
+
+| # | Diferencia | Estado al 04/12 | Evidencia |
+|---|---|---|---|
+| 1 | La respuesta `201` devolvía solo `id` y `correo` | Corregida | Commit `167c553`: devuelve `id`, `nombreCompleto`, `correo`, `cedula` y `telefono` |
+| 2 | Faltaba `GET /api/usuarios/me` | Corregida | Commit `167c553`: endpoint con prueba (`401` sin sesión, `200` con los 5 campos) |
+| 3 | La alerta no se consultaba en `GET /api/presupuestos/alertas` | Corregida | Commit `683d409`: la respuesta incluye `alertasActivas` y `categorias`, con prueba |
+| 4 | La alerta no incluía `porcentajeGastado`, `mes`, `anio` ni `fechaCreacion` | Corregida | Commit `683d409`: `AlertaCategoriaDTO` los incluye |
+| 5 | Migraciones fuera de CFP-35 | **Abierta** | La rama de CFP-18 trae `V2_1` y `V2_2`; el PR #18 de Datos no las integra. Acordar el orden `schema → V2 → V2_1 → V2_2 → V3` |
+
+### PR #20 — CFP-36 · movimientos y Dashboard (`feature/CFP-36-consultas`, 3f87da5)
+
+Cumple por código con CA-23 y CA-24:
+
+- `GET /api/movimientos`, `/api/dashboard/resumen` y `/api/dashboard/categorias`
+  devuelven los campos del contrato.
+- Rango inclusivo (`BETWEEN`), `desde` y `hasta` juntos, mes actual si se omiten,
+  `400` si falta uno, si el formato es inválido o si `desde` es posterior a `hasta`.
+- Totales de ingresos, egresos y diferencia calculados en el servidor; montos enteros (`BIGINT`).
+- Aislamiento por usuario autenticado y `401` sin sesión.
+- Sin egresos, los porcentajes son `0`, no `NaN`.
+- Las pruebas cubren extremos del rango, otra cuenta, rangos inválidos y sesión.
+
+Observaciones:
+
+1. **Dependencia (importante):** consulta la vista `v_movimiento`, que existe solo en el PR #18.
+   En MySQL falla si el #18 no está aplicado; en CI pasa porque la prueba crea su propia vista.
+   Unir el #18 antes que el #20.
+2. El PR #18 todavía trae la versión con `gasto_fijo` (CFP-22, fuera del sprint) y está sin aprobar.
+3. Menor: el mes por defecto usa `YearMonth.now()` sin zona; el resto del proyecto usa
+   `America/Bogota`. Solo afectaría las últimas horas del mes si el servidor no está en esa zona.
+4. El título del PR no menciona CFP-21, que sí queda cubierto.
+
+### Historias sin código al 04/12
+
+- **CFP-13:** no existe `POST /api/ingresos` ni `GET /api/ingresos` en ninguna rama.
+- **CFP-39:** no existe `POST/GET /api/presupuestos/categorias` en ninguna rama.
+
+Mientras no existan, no se puede validar CA-22 ni la parte de CA-25 que crea límites,
+y los movimientos y el resumen no tendrán ingresos reales registrados por la API.
 
 ## Regresión técnica verificada
 
