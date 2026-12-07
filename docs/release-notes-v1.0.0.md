@@ -2,7 +2,7 @@
 
 | Campo | Contenido |
 |---|---|
-| **Versión y fecha** | v1.0.0 · [fecha en que se une develop → main] |
+| **Versión y fecha** | v1.0.0 · 07/12/2026 |
 | **Rama y etiqueta** | `main`, etiqueta `v1.0.0` (develop → main por PR) |
 | **Responsable de la release** | Martín Pardo Aguilar (Integración) |
 | **Equipo** | Equipo 3 · Proyecto de Desarrollo de Software 2026-3 · UAM |
@@ -42,10 +42,8 @@ Endpoints: ver [openapi.yaml](openapi.yaml) y [contrato-sprint3.md](contrato-spr
 
 | # | Problema | Impacto | Acción |
 |---|---|---|---|
-| 1 | `montoLimite` en `/api/presupuestos/categorias` sale con decimales (`200000.00`); el contrato pide enteros en COP | Bajo: el valor es correcto, solo cambia el formato | Backlog |
-| 2 | CA-20 (reinicio mensual de alertas) no se puede probar por API sin cambiar la fecha del sistema | Bajo: la regla se garantiza en la base con la restricción única por mes | Backlog: prueba automatizada con reloj simulado |
-| 3 | El CI prueba con H2; las migraciones de MySQL se ejecutan a mano | Medio: un error de migración solo se ve al montar MySQL | Backlog: Flyway y CI con MySQL |
-| [completar] | Defectos que reporte Calidad en CP-25 a CP-40 | | |
+| 1 | CA-20 (reinicio mensual de alertas) no se puede probar por API sin cambiar la fecha del sistema | Bajo: la regla se garantiza en la base con la restricción única por mes | Backlog: prueba automatizada con reloj simulado |
+| 2 | El CI prueba con H2; las migraciones de MySQL se ejecutan a mano | Medio: un error de migración solo se ve al montar MySQL | Backlog: Flyway y CI con MySQL |
 
 ## Cómo ejecutar
 
