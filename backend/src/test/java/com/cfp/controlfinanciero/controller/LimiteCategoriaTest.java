@@ -36,7 +36,8 @@ class LimiteCategoriaTest {
 
     @Test
     void actualizaLaMismaFilaYConservaLaAlerta() throws Exception {
-        definir("HOGAR", "200000").andExpect(status().isCreated()).andExpect(jsonPath("$.gastado").value(0));
+        definir("HOGAR", "200000").andExpect(status().isCreated()).andExpect(jsonPath("$.montoLimite", org.hamcrest.Matchers.instanceOf(Integer.class)))
+                .andExpect(jsonPath("$.gastado").value(0));
         db.update("UPDATE presupuesto_categoria SET alerta_70_emitida=true");
         db.update("""
                 INSERT INTO gasto(usuario_id,categoria_id,fecha,monto,fecha_registro)
