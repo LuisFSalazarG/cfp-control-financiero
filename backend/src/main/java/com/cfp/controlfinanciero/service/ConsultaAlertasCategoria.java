@@ -30,7 +30,7 @@ public class ConsultaAlertasCategoria {
         for (var limite : presupuestos.findByUsuarioAndAnioAndMesOrderByCategoriaCodigo(usuario, mes.getYear(), mes.getMonthValue())) {
             var categoria = limite.getCategoria();
             long total = gastos.sumMontoByUsuarioAndCategoriaAndFechaBetween(usuario, categoria, mes.atDay(1), mes.atEndOfMonth());
-            estados.add(new EstadoCategoria(categoria.getCodigo(), limite.getMontoLimite(), total,
+            estados.add(new EstadoCategoria(categoria.getCodigo(), limite.getMontoLimite().longValueExact(), total,
                     limite.porcentaje(total), limite.isAlertaEmitida() ? 70 : null));
             if (limite.isAlertaEmitida()) {
                 alertas.add(AlertaCategoriaDTO.de(limite));
