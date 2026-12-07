@@ -1,0 +1,1259 @@
+{
+	"id": "af31a8f2-d4c7-4134-9b97-fbba4ed54957",
+	"name": "CFP – Pruebas de Calidad Sprint 3 (CP-25 a CP-40)",
+	"timestamp": "2026-12-07T20:08:10.311Z",
+	"collection_id": "43302919-990c0044-b784-45d0-8c43-5a7c1bec9b87",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 52,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-07T20:07:56.463Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "7ad5edb5-b8d4-4bc8-9d67-e67cf75aeb0a",
+			"name": "Preparación · registrar usuario A",
+			"url": "http://localhost:8080/api/usuarios",
+			"time": 313,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				313
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "d5dcf90f-3ef9-408e-b167-385f14e3cdcd",
+			"name": "Preparación · registrar usuario B",
+			"url": "http://localhost:8080/api/usuarios",
+			"time": 322,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				322
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "f678ee9b-e1f4-4cf8-9098-8f6561887d1f",
+			"name": "CP-25 · Registrar usuario válido (CA-21)",
+			"url": "http://localhost:8080/api/usuarios",
+			"time": 331,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true,
+				"Datos públicos sin contraseña": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Datos públicos sin contraseña": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				331
+			],
+			"allTests": [
+				{
+					"Código 201": true,
+					"Datos públicos sin contraseña": true
+				}
+			]
+		},
+		{
+			"id": "0d6ac212-e26f-4d2a-a205-c83d66a351de",
+			"name": "CP-26 · Registro sin teléfono (CA-21)",
+			"url": "http://localhost:8080/api/usuarios",
+			"time": 16,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				16
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "ffc2a312-a547-4572-8f3b-ce056bf1eada",
+			"name": "CP-26 · Registro con correo inválido (CA-21)",
+			"url": "http://localhost:8080/api/usuarios",
+			"time": 12,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "bf3d67e5-fe31-41aa-bedd-f11d857dfe7f",
+			"name": "CP-27 · Correo repetido (CA-21)",
+			"url": "http://localhost:8080/api/usuarios",
+			"time": 231,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Código 409": true
+			},
+			"testPassFailCounts": {
+				"Código 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				231
+			],
+			"allTests": [
+				{
+					"Código 409": true
+				}
+			]
+		},
+		{
+			"id": "670a9424-87c4-468e-8085-ee9895290f74",
+			"name": "CP-28 · Consultar /me (CA-21, CA-10)",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 276,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Es el usuario de la sesión": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Es el usuario de la sesión": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				276
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Es el usuario de la sesión": true
+				}
+			]
+		},
+		{
+			"id": "9141487b-b6ca-49c9-9493-d1aaa085d408",
+			"name": "CP-29 · Registrar ingreso válido (CA-22)",
+			"url": "http://localhost:8080/api/ingresos",
+			"time": 320,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true,
+				"Campos del ingreso": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Campos del ingreso": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				320
+			],
+			"allTests": [
+				{
+					"Código 201": true,
+					"Campos del ingreso": true
+				}
+			]
+		},
+		{
+			"id": "0573c55c-8636-41a2-a363-9b2d44646c86",
+			"name": "CP-30 · Ingreso con monto 0 (CA-22)",
+			"url": "http://localhost:8080/api/ingresos",
+			"time": 288,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				288
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "9aed3205-08d3-47e3-a110-8b6727a8d8c4",
+			"name": "CP-30 · Ingreso con fecha inválida (CA-22)",
+			"url": "http://localhost:8080/api/ingresos",
+			"time": 362,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				362
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "957c7207-e9be-4c65-af60-b77b1f66e53a",
+			"name": "Preparación · gasto de $50.000 en Alimentación",
+			"url": "http://localhost:8080/api/gastos",
+			"time": 301,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				301
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "f372b735-4624-4d89-ac4a-85b8039147d4",
+			"name": "CP-31 · Movimientos por rango (CA-23)",
+			"url": "http://localhost:8080/api/movimientos?desde=2026-12-01&hasta=2026-12-31",
+			"time": 316,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Trae ingreso y gasto con totales correctos": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Trae ingreso y gasto con totales correctos": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				316
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Trae ingreso y gasto con totales correctos": true
+				}
+			]
+		},
+		{
+			"id": "d73ce58a-24eb-4860-8c58-514d3682da53",
+			"name": "CP-32 · Rango invertido (CA-23)",
+			"url": "http://localhost:8080/api/movimientos?desde=2026-12-31&hasta=2026-12-01",
+			"time": 324,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				324
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "2b985866-1692-49b8-95f0-ef0182c3887b",
+			"name": "CP-32 · Solo 'desde' (CA-23)",
+			"url": "http://localhost:8080/api/movimientos?desde=2026-12-01",
+			"time": 313,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				313
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "a8c66d63-a83d-43da-b2af-f3de52986277",
+			"name": "CP-33 · Resumen del Dashboard (CA-24)",
+			"url": "http://localhost:8080/api/dashboard/resumen?desde=2026-12-01&hasta=2026-12-31",
+			"time": 304,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Ingresos, egresos y diferencia exactos": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Ingresos, egresos y diferencia exactos": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				304
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Ingresos, egresos y diferencia exactos": true
+				}
+			]
+		},
+		{
+			"id": "ed31c05f-08d4-412d-9703-93a28b7ce30f",
+			"name": "CP-35 · Límite Entretenimiento $200.000 (CA-25)",
+			"url": "http://localhost:8080/api/presupuestos/categorias",
+			"time": 315,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true,
+				"Devuelve mes, año, límite, gastado y porcentaje": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Devuelve mes, año, límite, gastado y porcentaje": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				315
+			],
+			"allTests": [
+				{
+					"Código 201": true,
+					"Devuelve mes, año, límite, gastado y porcentaje": true
+				}
+			]
+		},
+		{
+			"id": "ff95a901-1213-4902-9176-783a326b9594",
+			"name": "CP-36 · Límite con categoría inválida (CA-25)",
+			"url": "http://localhost:8080/api/presupuestos/categorias",
+			"time": 336,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
+			},
+			"tests": {
+				"Código 422": true
+			},
+			"testPassFailCounts": {
+				"Código 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				336
+			],
+			"allTests": [
+				{
+					"Código 422": true
+				}
+			]
+		},
+		{
+			"id": "e8a7bd46-fb3d-4c8a-a060-bf5f412860c1",
+			"name": "CP-36 · Límite en 0 (CA-25)",
+			"url": "http://localhost:8080/api/presupuestos/categorias",
+			"time": 342,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				342
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "d771483f-a4e7-4eb4-802b-82212a7b904f",
+			"name": "CP-37 · Gasto $120.000 Entretenimiento (60 %)",
+			"url": "http://localhost:8080/api/gastos",
+			"time": 360,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				360
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "d32d7c8d-4390-44b7-b6b0-63d7bf62b363",
+			"name": "CP-37 · Sin alerta antes del 70 %",
+			"url": "http://localhost:8080/api/presupuestos/alertas",
+			"time": 354,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"No hay alerta de Entretenimiento todavía": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"No hay alerta de Entretenimiento todavía": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				354
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"No hay alerta de Entretenimiento todavía": true
+				}
+			]
+		},
+		{
+			"id": "e0936ed5-2650-4b3a-a9b3-cf92ddecc9ac",
+			"name": "CP-37 · Gasto $20.000 (llega al 70 %)",
+			"url": "http://localhost:8080/api/gastos",
+			"time": 390,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				390
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "f00a79b7-c7f9-43f3-b04e-453bddf1cb1c",
+			"name": "CP-37 · Alerta nivel 70 con sugerencia (CA-25)",
+			"url": "http://localhost:8080/api/presupuestos/alertas",
+			"time": 375,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Una alerta de nivel 70 con sugerencia": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Una alerta de nivel 70 con sugerencia": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				375
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Una alerta de nivel 70 con sugerencia": true
+				}
+			]
+		},
+		{
+			"id": "58f5a2f4-23fc-41d1-a835-2a11d43bcc1e",
+			"name": "CP-37 · Otro gasto: la alerta no se duplica",
+			"url": "http://localhost:8080/api/gastos",
+			"time": 351,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				351
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "489b89c4-6a68-4847-9139-dfbb00f37a40",
+			"name": "CP-37 · Sigue habiendo una sola alerta",
+			"url": "http://localhost:8080/api/presupuestos/alertas",
+			"time": 368,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"No se duplica": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"No se duplica": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				368
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"No se duplica": true
+				}
+			]
+		},
+		{
+			"id": "f8c40efa-3734-488f-826e-88cb096062bf",
+			"name": "CP-34 · Porcentaje por categoría (CA-24)",
+			"url": "http://localhost:8080/api/dashboard/categorias?desde=2026-12-01&hasta=2026-12-31",
+			"time": 311,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Montos y porcentajes cuadran con el total": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Montos y porcentajes cuadran con el total": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				311
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Montos y porcentajes cuadran con el total": true
+				}
+			]
+		},
+		{
+			"id": "dc8dad4c-79a9-4f1c-b946-ab3d924242a7",
+			"name": "CP-38 · /me sin credenciales",
+			"url": "http://localhost:8080/api/usuarios/me",
+			"time": 25,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código 401": true
+			},
+			"testPassFailCounts": {
+				"Código 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Código 401": true
+				}
+			]
+		},
+		{
+			"id": "e6ac9ecc-831e-4205-a7b8-3272b7021d94",
+			"name": "CP-38 · Movimientos sin credenciales",
+			"url": "http://localhost:8080/api/movimientos",
+			"time": 5,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código 401": true
+			},
+			"testPassFailCounts": {
+				"Código 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				5
+			],
+			"allTests": [
+				{
+					"Código 401": true
+				}
+			]
+		},
+		{
+			"id": "dbf6f37e-469e-487f-94ae-01e237679816",
+			"name": "CP-38 · Resumen sin credenciales",
+			"url": "http://localhost:8080/api/dashboard/resumen",
+			"time": 7,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Código 401": true
+			},
+			"testPassFailCounts": {
+				"Código 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Código 401": true
+				}
+			]
+		},
+		{
+			"id": "2f40c9ab-f79a-429e-8ee2-54d80f97d22a",
+			"name": "CP-39 · Usuario B: ingresos vacíos",
+			"url": "http://localhost:8080/api/ingresos",
+			"time": 339,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"B no ve ingresos de A": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"B no ve ingresos de A": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				339
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"B no ve ingresos de A": true
+				}
+			]
+		},
+		{
+			"id": "2d1c7596-4fd2-4fee-9851-aae27a36f533",
+			"name": "CP-39 · Usuario B: movimientos vacíos",
+			"url": "http://localhost:8080/api/movimientos",
+			"time": 295,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"B no ve movimientos de A": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"B no ve movimientos de A": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				295
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"B no ve movimientos de A": true
+				}
+			]
+		},
+		{
+			"id": "477d12eb-2f0f-4bbf-a15e-324df0e89410",
+			"name": "CP-39 · Usuario B: sin límites",
+			"url": "http://localhost:8080/api/presupuestos/categorias",
+			"time": 299,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"B no ve límites de A": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"B no ve límites de A": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				299
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"B no ve límites de A": true
+				}
+			]
+		},
+		{
+			"id": "58d3aa7c-f74e-4749-a2d9-35923ef55703",
+			"name": "CP-40 · Regresión: categorías fijas",
+			"url": "http://localhost:8080/api/categorias",
+			"time": 308,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Cinco categorías": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Cinco categorías": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				308
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Cinco categorías": true
+				}
+			]
+		},
+		{
+			"id": "3c269bba-907d-47ab-a5e1-081c7debfad1",
+			"name": "CP-40 · Regresión: gasto con monto 0",
+			"url": "http://localhost:8080/api/gastos",
+			"time": 248,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				248
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "149505a1-f4b4-4eee-940e-a9e62de57a72",
+			"name": "CP-40 · Regresión: categoría inexistente",
+			"url": "http://localhost:8080/api/gastos",
+			"time": 333,
+			"responseCode": {
+				"code": 422,
+				"name": "Unprocessable Entity (WebDAV) (RFC 4918)"
+			},
+			"tests": {
+				"Código 422": true
+			},
+			"testPassFailCounts": {
+				"Código 422": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				333
+			],
+			"allTests": [
+				{
+					"Código 422": true
+				}
+			]
+		},
+		{
+			"id": "37e23a6d-c7c6-436f-bfa0-4042b8d571a5",
+			"name": "CP-40 · Regresión: presupuesto mensual",
+			"url": "http://localhost:8080/api/presupuestos",
+			"time": 328,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Código 201": true
+			},
+			"testPassFailCounts": {
+				"Código 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				328
+			],
+			"allTests": [
+				{
+					"Código 201": true
+				}
+			]
+		},
+		{
+			"id": "a2eef40b-44f6-40e4-b071-47184bf57bf1",
+			"name": "CP-40 · Regresión: presupuesto en 0",
+			"url": "http://localhost:8080/api/presupuestos",
+			"time": 311,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Código 400": true
+			},
+			"testPassFailCounts": {
+				"Código 400": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				311
+			],
+			"allTests": [
+				{
+					"Código 400": true
+				}
+			]
+		},
+		{
+			"id": "f8e92a2b-073c-4a37-beb9-610bcfa158ef",
+			"name": "CP-40 · Regresión: porcentaje y alertas del mes",
+			"url": "http://localhost:8080/api/presupuestos/alertas",
+			"time": 354,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Código 200": true,
+				"Trae porcentajeGastado": true
+			},
+			"testPassFailCounts": {
+				"Código 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Trae porcentajeGastado": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				354
+			],
+			"allTests": [
+				{
+					"Código 200": true,
+					"Trae porcentajeGastado": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 10383,
+	"collection": {
+		"requests": [
+			{
+				"id": "7ad5edb5-b8d4-4bc8-9d67-e67cf75aeb0a",
+				"method": "POST"
+			},
+			{
+				"id": "d5dcf90f-3ef9-408e-b167-385f14e3cdcd",
+				"method": "POST"
+			},
+			{
+				"id": "f678ee9b-e1f4-4cf8-9098-8f6561887d1f",
+				"method": "POST"
+			},
+			{
+				"id": "0d6ac212-e26f-4d2a-a205-c83d66a351de",
+				"method": "POST"
+			},
+			{
+				"id": "ffc2a312-a547-4572-8f3b-ce056bf1eada",
+				"method": "POST"
+			},
+			{
+				"id": "bf3d67e5-fe31-41aa-bedd-f11d857dfe7f",
+				"method": "POST"
+			},
+			{
+				"id": "670a9424-87c4-468e-8085-ee9895290f74",
+				"method": "GET"
+			},
+			{
+				"id": "9141487b-b6ca-49c9-9493-d1aaa085d408",
+				"method": "POST"
+			},
+			{
+				"id": "0573c55c-8636-41a2-a363-9b2d44646c86",
+				"method": "POST"
+			},
+			{
+				"id": "9aed3205-08d3-47e3-a110-8b6727a8d8c4",
+				"method": "POST"
+			},
+			{
+				"id": "957c7207-e9be-4c65-af60-b77b1f66e53a",
+				"method": "POST"
+			},
+			{
+				"id": "f372b735-4624-4d89-ac4a-85b8039147d4",
+				"method": "GET"
+			},
+			{
+				"id": "d73ce58a-24eb-4860-8c58-514d3682da53",
+				"method": "GET"
+			},
+			{
+				"id": "2b985866-1692-49b8-95f0-ef0182c3887b",
+				"method": "GET"
+			},
+			{
+				"id": "a8c66d63-a83d-43da-b2af-f3de52986277",
+				"method": "GET"
+			},
+			{
+				"id": "ed31c05f-08d4-412d-9703-93a28b7ce30f",
+				"method": "POST"
+			},
+			{
+				"id": "ff95a901-1213-4902-9176-783a326b9594",
+				"method": "POST"
+			},
+			{
+				"id": "e8a7bd46-fb3d-4c8a-a060-bf5f412860c1",
+				"method": "POST"
+			},
+			{
+				"id": "d771483f-a4e7-4eb4-802b-82212a7b904f",
+				"method": "POST"
+			},
+			{
+				"id": "d32d7c8d-4390-44b7-b6b0-63d7bf62b363",
+				"method": "GET"
+			},
+			{
+				"id": "e0936ed5-2650-4b3a-a9b3-cf92ddecc9ac",
+				"method": "POST"
+			},
+			{
+				"id": "f00a79b7-c7f9-43f3-b04e-453bddf1cb1c",
+				"method": "GET"
+			},
+			{
+				"id": "58f5a2f4-23fc-41d1-a835-2a11d43bcc1e",
+				"method": "POST"
+			},
+			{
+				"id": "489b89c4-6a68-4847-9139-dfbb00f37a40",
+				"method": "GET"
+			},
+			{
+				"id": "f8c40efa-3734-488f-826e-88cb096062bf",
+				"method": "GET"
+			},
+			{
+				"id": "dc8dad4c-79a9-4f1c-b946-ab3d924242a7",
+				"method": "GET"
+			},
+			{
+				"id": "e6ac9ecc-831e-4205-a7b8-3272b7021d94",
+				"method": "GET"
+			},
+			{
+				"id": "dbf6f37e-469e-487f-94ae-01e237679816",
+				"method": "GET"
+			},
+			{
+				"id": "2f40c9ab-f79a-429e-8ee2-54d80f97d22a",
+				"method": "GET"
+			},
+			{
+				"id": "2d1c7596-4fd2-4fee-9851-aae27a36f533",
+				"method": "GET"
+			},
+			{
+				"id": "477d12eb-2f0f-4bbf-a15e-324df0e89410",
+				"method": "GET"
+			},
+			{
+				"id": "58d3aa7c-f74e-4749-a2d9-35923ef55703",
+				"method": "GET"
+			},
+			{
+				"id": "3c269bba-907d-47ab-a5e1-081c7debfad1",
+				"method": "POST"
+			},
+			{
+				"id": "149505a1-f4b4-4eee-940e-a9e62de57a72",
+				"method": "POST"
+			},
+			{
+				"id": "37e23a6d-c7c6-436f-bfa0-4042b8d571a5",
+				"method": "POST"
+			},
+			{
+				"id": "a2eef40b-44f6-40e4-b071-47184bf57bf1",
+				"method": "POST"
+			},
+			{
+				"id": "f8e92a2b-073c-4a37-beb9-610bcfa158ef",
+				"method": "GET"
+			}
+		]
+	}
+}
