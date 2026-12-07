@@ -10,7 +10,7 @@ import java.util.List;
 
 @Repository
 public class LimiteCategoriaRepository {
-    public record Limite(String categoria, int mes, int anio, BigDecimal montoLimite,
+    public record Limite(String categoria, int mes, int anio, long montoLimite,
                          BigDecimal gastado, BigDecimal porcentajeGastado) {}
 
     private final JdbcClient db;
