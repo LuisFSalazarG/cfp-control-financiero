@@ -3,79 +3,69 @@
 **Responsable:** Luis Eduardo García Vázquez
 **Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP
 **Fecha de preparación:** 26/11/2026
-**Última actualización:** 04/12/2026
-**Estado:** revisión estática avanzada; pendiente de integración en `develop` y de ejecución funcional
+**Última actualización:** 07/12/2026
+**Estado:** las 8 historias están integradas en `develop` (06/12) y cumplen sus criterios por revisión de código y CI en verde; la ejecución funcional contra la API la realiza Calidad (CP-25 a CP-40)
 
 ## Alcance de la validación
 
-La validación se realizará contra los criterios definidos en
+La validación se hizo contra los criterios definidos en
 [criterios-aceptacion-sprint3.md](criterios-aceptacion-sprint3.md) y los
 contratos de [contrato-sprint3.md](contrato-sprint3.md).
 
-No se marca ninguna historia como verificada mientras su endpoint no esté
-implementado y probado. El estado actual no constituye aprobación funcional.
+Producto valida leyendo el código de cada PR contra el contrato y comprobando que
+el CI (`mvn -B test`) pasa. La ejecución de los endpoints contra una base MySQL
+limpia, con evidencia por caso, es responsabilidad de Calidad y queda en
+`docs/evidencias/CFP-37/`.
 
 ## Matriz de validación
 
 | Historia | Criterio | Validación principal | Estado actual |
 |---|---|---|---|
-| CFP-9 | CA-21 | Registro `201`, no exposición de contraseña y rechazo de duplicados | PR #16 aprobado, sin unir. Cumple CA-21 por código (diferencias 1 y 2 corregidas el 01/12). Falta ejecución |
-| CFP-13 | CA-22 / CA-11 | Registro de ingreso `201` y validaciones | **Sin código en ninguna rama (04/12).** Bloquea el MVP (P0) |
-| CFP-14 | CA-23 / CA-07 | Ingresos + gastos, rango inclusivo y aislamiento | PR #20 pendiente de aprobación. Cumple CA-23 por código; depende de la vista `v_movimiento` del PR #18. Falta ejecución |
-| CFP-39 | CA-25 | Límite por categoría y cálculo del porcentaje | **Sin código en ninguna rama (04/12).** Sin él no se pueden crear límites y la alerta de CFP-18 no se dispara |
-| CFP-18 | CA-25 / CA-05 | Alerta al 70 % con sugerencia y sin duplicados | PR #17 aprobado, sin unir. Diferencias 3 y 4 corregidas el 01/12; la 5 sigue abierta. Depende de CFP-39 para disparar alertas. Falta ejecución |
-| CFP-19 | CA-24 / CA-08 | Ingresos, egresos y diferencia exactos por rango | PR #20 pendiente de aprobación. Cumple CA-24 por código. Falta ejecución |
-| CFP-20 | CA-24 / CA-14 | Monto y porcentaje por categoría | PR #20 pendiente de aprobación. Cumple CA-24 por código (0 sin egresos, nunca NaN). Falta ejecución |
-| CFP-21 | CA-24 / CA-15 | Filtro de fechas en ambas consultas del Dashboard | Cubierto por el PR #20 (`desde`/`hasta` en ambos endpoints), aunque el PR no lo nombra. Falta ejecución |
+| CFP-9 | CA-21 | Registro `201`, no exposición de contraseña, `GET /api/usuarios/me` y rechazo de duplicados | Integrado con el PR #16 (06/12). Cumple CA-21. |
+| CFP-13 | CA-22 / CA-11 | Registro de ingreso `201` y validaciones | Integrado con el PR #22 (06/12). Cumple CA-22 / CA-11. |
+| CFP-14 | CA-23 / CA-07 | Ingresos + gastos, rango inclusivo y aislamiento | Integrado con el PR #20 (06/12). Cumple CA-23 / CA-07. |
+| CFP-39 | CA-25 | Límite por categoría y cálculo del porcentaje | Integrado con el PR #23 (06/12). Cumple CA-25. |
+| CFP-18 | CA-25 / CA-05 | Alerta al 70 % con sugerencia y sin duplicados | Integrado con el PR #17 (06/12). Cumple CA-25 / CA-05. |
+| CFP-19 | CA-24 / CA-08 | Ingresos, egresos y diferencia exactos por rango | Integrado con el PR #20 (06/12). Cumple CA-24 (y CA-08). |
+| CFP-20 | CA-24 / CA-14 | Monto y porcentaje por categoría | Integrado con el PR #20 (06/12). Cumple CA-24 (y CA-14). |
+| CFP-21 | CA-24 / CA-15 | Filtro de fechas en ambas consultas del Dashboard | Integrado con el PR #20 (06/12). Cumple CA-24 (y CA-15). |
 
-## Revisión estática de ramas de Backend — 27/11/2026
+Casos de Calidad que cubren cada historia (ver [matriz-pruebas-sprint3.md](matriz-pruebas-sprint3.md)):
+CFP-9 → CP-25 a CP-28; CFP-13 → CP-29 y CP-30; CFP-14 → CP-31 y CP-32;
+CFP-19 → CP-33; CFP-20 → CP-34; CFP-39 → CP-35 y CP-36; CFP-18 → CP-37.
+Los casos CP-38 (acceso sin autenticación), CP-39 (aislamiento entre usuarios) y
+CP-40 (regresión de los Sprints 1 y 2) son transversales a todas las historias.
 
-Revisión del código en GitHub, sin ejecutar pruebas: Maven Central no fue
-accesible desde el entorno de revisión. No constituye validación funcional.
+## Integración en `develop` (06/12/2026)
 
-### CFP-9 — `feature/CFP-9-registro-usuario` (290e9a3, 7385be3)
-
-Cumple: `POST /api/usuarios` público, `201`, `400` por campo inválido, `409`
-por correo o cédula duplicados, contraseña con BCrypt y nunca en la respuesta.
-
-| # | Diferencia con el contrato | Criterio | Propuesta |
+| PR | Historia | Commit en `develop` | CI |
 |---|---|---|---|
-| 1 | La respuesta `201` devuelve solo `id` y `correo`; el contrato incluye `nombreCompleto`, `cedula` y `telefono`. | CA-21 | Acordar con Backend: alinear la respuesta o ajustar el contrato. Impacto bajo. |
-| 2 | No existe `GET /api/usuarios/me`. | CA-21 | Bloqueante para CA-21: implementar antes del PR. |
+| #23 | CFP-39 | `3165807` | Verde (CI #71) |
+| #18 | CFP-35 | `c5dae0f` | Verde (CI #73) |
+| #16 | CFP-9 | `61ceea9` | Verde (CI #75) |
+| #17 | CFP-18 | `8d58af7` | Verde (CI #77) |
+| #20 | CFP-14, 19, 20 y 21 | `6eb55e1` | Verde (CI #79) |
+| #22 | CFP-13 | `7654f90` | Verde (CI #81) |
+| #21 | CFP-37 | `d0b9234` | Verde (CI #83) |
 
-### CFP-18 — `feature/CFP-18-alerta-categoria` (fe3361a, c6d18cb)
+El PR #19 (CFP-34, Producto) se unió el 04/12 (`5ac2ffa`).
 
-Cumple: alerta al alcanzar o superar el 70 %, mensaje y sugerencia, sin
-duplicados por presupuesto mensual, aislamiento por usuario y caso CA-05
-($200.000, alerta en $140.000).
+## Diferencias encontradas por Producto
 
-| # | Diferencia con el contrato | Criterio | Propuesta |
-|---|---|---|---|
-| 3 | La alerta solo se devuelve como `alertaCategoria` en la respuesta de `POST /api/gastos`; no se agrega el estado por categoría en `GET /api/presupuestos/alertas`. | CA-25 | Conservar ambas vías: respuesta inmediata + consulta posterior. |
-| 4 | El objeto de alerta no incluye `porcentajeGastado`, `mes`, `anio` ni `fechaCreacion`. | CA-25 | Agregar al menos `porcentajeGastado`, que CA-25 exige. |
-| 5 | Agrega la migración `db/migraciones/V2_1__alerta_por_categoria.sql` (columna `alerta_70_emitida`) fuera de CFP-35. | CFP-35 | Validar con Datos e incluirla en el modelo de CFP-35. |
+Producto revisó el código de los PR contra el contrato y encontró 5 diferencias
+en CFP-9 y CFP-18 (revisión del 27/11 y seguimiento del 04/12). Todas están cerradas.
 
-**Estado:** ninguna de las dos historias se puede aprobar todavía. Pendiente:
-acuerdo con Backend/Datos, PR hacia `develop`, pruebas en verde y casos de QA.
+| # | Diferencia con el contrato | Criterio | Estado | Evidencia |
+|---|---|---|---|---|
+| 1 | La respuesta `201` de `POST /api/usuarios` devolvía solo `id` y `correo` | CA-21 | Cerrada | Commit `167c553` (PR #16): devuelve `id`, `nombreCompleto`, `correo`, `cedula` y `telefono` |
+| 2 | Faltaba `GET /api/usuarios/me` | CA-21 | Cerrada | Commit `167c553` (PR #16): endpoint con prueba (`401` sin sesión, `200` con los 5 campos) |
+| 3 | La alerta solo salía en la respuesta de `POST /api/gastos`, no en `GET /api/presupuestos/alertas` | CA-25 | Cerrada | Commit `683d409` (PR #17): la respuesta incluye `alertasActivas` y `categorias`, con prueba |
+| 4 | El objeto de alerta no incluía `porcentajeGastado`, `mes`, `anio` ni `fechaCreacion` | CA-25 | Cerrada | Commit `683d409` (PR #17): `AlertaCategoriaDTO` los incluye |
+| 5 | Las migraciones `V2_1` y `V2_2` de CFP-18 estaban fuera del modelo de CFP-35 | CFP-35 | Cerrada | Las migraciones `V2_1` y `V2_2` quedaron documentadas en [modelo-datos.md](modelo-datos.md) con el PR #18 de Datos; el orden de ejecución es `schema → V2 → V2_1 → V2_2 → V3` y está en los pasos de ejecución de `docs/modelo-datos.md` |
 
-## Actualización de la revisión estática — 04/12/2026
+## Revisión del PR #20 — movimientos y Dashboard
 
-Misma limitación: se leyó el código en GitHub y no se ejecutó (Maven Central no
-fue accesible desde el entorno de revisión). No constituye validación funcional.
-
-### Estado de las 5 diferencias de CFP-9 y CFP-18
-
-| # | Diferencia | Estado al 04/12 | Evidencia |
-|---|---|---|---|
-| 1 | La respuesta `201` devolvía solo `id` y `correo` | Corregida | Commit `167c553`: devuelve `id`, `nombreCompleto`, `correo`, `cedula` y `telefono` |
-| 2 | Faltaba `GET /api/usuarios/me` | Corregida | Commit `167c553`: endpoint con prueba (`401` sin sesión, `200` con los 5 campos) |
-| 3 | La alerta no se consultaba en `GET /api/presupuestos/alertas` | Corregida | Commit `683d409`: la respuesta incluye `alertasActivas` y `categorias`, con prueba |
-| 4 | La alerta no incluía `porcentajeGastado`, `mes`, `anio` ni `fechaCreacion` | Corregida | Commit `683d409`: `AlertaCategoriaDTO` los incluye |
-| 5 | Migraciones fuera de CFP-35 | **Abierta** | La rama de CFP-18 trae `V2_1` y `V2_2`; el PR #18 de Datos no las integra. Acordar el orden `schema → V2 → V2_1 → V2_2 → V3` |
-
-### PR #20 — CFP-36 · movimientos y Dashboard (`feature/CFP-36-consultas`, 3f87da5)
-
-Cumple por código con CA-23 y CA-24:
+Cumple con CA-23 y CA-24:
 
 - `GET /api/movimientos`, `/api/dashboard/resumen` y `/api/dashboard/categorias`
   devuelven los campos del contrato.
@@ -86,45 +76,49 @@ Cumple por código con CA-23 y CA-24:
 - Sin egresos, los porcentajes son `0`, no `NaN`.
 - Las pruebas cubren extremos del rango, otra cuenta, rangos inválidos y sesión.
 
-Observaciones:
+Observaciones de la revisión:
 
-1. **Dependencia (importante):** consulta la vista `v_movimiento`, que existe solo en el PR #18.
-   En MySQL falla si el #18 no está aplicado; en CI pasa porque la prueba crea su propia vista.
-   Unir el #18 antes que el #20.
-2. El PR #18 todavía trae la versión con `gasto_fijo` (CFP-22, fuera del sprint) y está sin aprobar.
-3. Menor: el mes por defecto usa `YearMonth.now()` sin zona; el resto del proyecto usa
-   `America/Bogota`. Solo afectaría las últimas horas del mes si el servidor no está en esa zona.
-4. El título del PR no menciona CFP-21, que sí queda cubierto.
+1. **Dependencia con el PR #18** (la vista `v_movimiento`): resuelta, el #18 se
+   unió antes que el #20.
+2. **`gasto_fijo`** (CFP-22, fuera del sprint): resuelta, la tabla ya no está en `develop`.
+3. Menor, sin bloqueo: el mes por defecto usa `YearMonth.now()` sin zona, mientras el
+   resto del proyecto usa `America/Bogota`. Solo afectaría las últimas horas del mes
+   si el servidor no está en esa zona. Queda en el backlog.
 
-### Historias sin código al 04/12
+## Revisión de CFP-13 y CFP-39
 
-- **CFP-13:** no existe `POST /api/ingresos` ni `GET /api/ingresos` en ninguna rama.
-- **CFP-39:** no existe `POST/GET /api/presupuestos/categorias` en ninguna rama.
-
-Mientras no existan, no se puede validar CA-22 ni la parte de CA-25 que crea límites,
-y los movimientos y el resumen no tendrán ingresos reales registrados por la API.
+- **CFP-13 (PR #22):** `POST /api/ingresos` exige monto entero positivo y fecha válida,
+  admite nota de hasta 200 caracteres y responde `201` con `id`, `tipo`, `monto`, `fecha`,
+  `nota` y `fechaRegistro`. `GET /api/ingresos` filtra por rango, usa el mes actual si se
+  omite y responde `400` si el rango está incompleto. Aislamiento por usuario y `401` sin sesión.
+- **CFP-39 (PR #23):** `POST /api/presupuestos/categorias` define o actualiza el límite del
+  mes actual (entero positivo, `400` si no lo es, `422` si la categoría no existe),
+  conserva la fila y la marca de alerta de CFP-18 al editar el límite, y responde con
+  `categoria`, `mes`, `anio`, `montoLimite`, `gastado` y `porcentajeGastado`.
+  `GET /api/presupuestos/categorias` lista los límites del usuario en el mes.
 
 ## Regresión técnica verificada
 
-- **Fecha:** 26/11/2026.
-- **Comando:** `mvn -q test` en `backend/`.
-- **Resultado:** 19 pruebas ejecutadas, 0 fallos, 0 errores y 0 omitidas.
-- **Detalle:** 17 pruebas de `GastoIntegrationTest` y 2 de `PresupuestoControllerTest`.
-- **Alcance:** esta ejecución confirma la regresión del código existente; no
-  prueba los endpoints nuevos del Sprint 3.
+- **CI de `develop` (06/12):** el workflow `CI` (`mvn -B test` con Java 21) concluyó con
+  éxito en los 7 merges del Sprint 3 (ejecuciones #71 a #83).
+- **Última regresión local de Producto:** 26/11/2026, 19 pruebas, 0 fallos, 0 errores
+  y 0 omitidas (`GastoIntegrationTest` y `PresupuestoControllerTest`).
+- **Alcance:** Producto no ejecutó los endpoints nuevos contra MySQL; eso lo hace Calidad.
 
 ## Condiciones para aprobar
 
-- [ ] Los ocho criterios/historias fueron ejecutados contra la API.
-- [ ] Los resultados coinciden con los contratos y los criterios de aceptación.
-- [ ] Los totales se verificaron manualmente contra los movimientos registrados.
-- [ ] Se verificó aislamiento entre usuarios.
-- [ ] QA ejecutó los casos CP-25 a CP-40.
+- [x] Las ocho historias están integradas en `develop` con CI en verde (06/12).
+- [x] Los resultados coinciden con los contratos y los criterios de aceptación (revisión de código de Producto).
+- [x] Las 5 diferencias encontradas por Producto están cerradas.
+- [x] El PR de CFP-34 fue revisado y aprobado (#19, unido el 04/12).
+- [ ] QA ejecutó los casos CP-25 a CP-40 con evidencia en `docs/evidencias/CFP-37/`.
+- [ ] Los totales se verificaron contra los movimientos registrados y el aislamiento entre usuarios (CP-31 a CP-36).
 - [ ] No quedan defectos críticos o altos abiertos.
-- [ ] El PR de CFP-34 fue revisado y aprobado.
-- [ ] La acta de revisión fue firmada por el equipo.
+- [ ] El acta de revisión fue firmada por el equipo.
 
-## Evidencias pendientes
+## Evidencias
 
-Registrar aquí, por historia, la fecha de ejecución, el resultado, el enlace al
-PR y la ubicación de las evidencias de QA en `docs/evidencias/CFP-37/`.
+La evidencia de la ejecución funcional (esperado, obtenido, resultado y captura o log
+por caso) la entrega Calidad en `docs/evidencias/CFP-37/`. Cuando esté disponible se
+marcan las casillas pendientes de la sección anterior y se actualiza el
+[acta de revisión](acta-revision-sprint3.md).
