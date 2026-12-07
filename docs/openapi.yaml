@@ -1,0 +1,317 @@
+openapi: 3.0.3
+info:
+  title: Control Financiero Personal — API REST
+  version: 1.0.0
+  description: |
+    MVP del Equipo 3 (UAM, Proyecto de Desarrollo de Software 2026-3).
+    Montos en pesos colombianos (COP), enteros y mayores que cero. Fechas en formato AAAA-MM-DD.
+    Todos los endpoints requieren HTTP Basic, excepto POST /api/usuarios.
+    En los endpoints con `desde` y `hasta` el rango es inclusivo; si se omiten ambos se usa el mes actual;
+    enviar solo uno responde 400.
+servers:
+  - url: http://localhost:8080
+security:
+  - basicAuth: []
+tags:
+  - name: Usuarios
+  - name: Gastos
+  - name: Categorías
+  - name: Ingresos
+  - name: Presupuestos
+  - name: Consultas y Dashboard
+paths:
+  /api/usuarios:
+    post:
+      tags: [Usuarios]
+      summary: Registrar usuario (CFP-9 · RF-01 · CA-21)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegistroUsuario' }
+      responses:
+        '201': { description: Usuario creado (sin contraseña), content: { application/json: { schema: { $ref: '#/components/schemas/Usuario' } } } }
+        '400': { $ref: '#/components/responses/Error400' }
+        '409': { description: Correo o cédula ya registrados, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/usuarios/me:
+    get:
+      tags: [Usuarios]
+      summary: Datos del usuario autenticado
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Usuario' } } } }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/categorias:
+    get:
+      tags: [Categorías]
+      summary: Las cinco categorías fijas (RF-04 · CA-09)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Categoria' } }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/gastos:
+    post:
+      tags: [Gastos]
+      summary: Registrar gasto (RF-03 · CA-01, CA-02, CA-03, CA-09)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/GastoSolicitud' }
+      responses:
+        '201': { description: Gasto registrado; incluye totales y, si aplica, la alerta por categoría, content: { application/json: { schema: { $ref: '#/components/schemas/Gasto' } } } }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+        '422': { $ref: '#/components/responses/Error422' }
+    get:
+      tags: [Gastos]
+      summary: Gastos del mes del usuario con total (RF-05)
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/gastos/{id}:
+    get:
+      tags: [Gastos]
+      summary: Consultar un gasto propio (CA-10)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Gasto' } } } }
+        '401': { $ref: '#/components/responses/Error401' }
+        '403': { description: El gasto es de otro usuario }
+        '404': { description: No existe }
+  /api/ingresos:
+    post:
+      tags: [Ingresos]
+      summary: Registrar ingreso (CFP-13 · RF-02 · CA-22)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IngresoSolicitud' }
+      responses:
+        '201': { description: Ingreso registrado, content: { application/json: { schema: { $ref: '#/components/schemas/Ingreso' } } } }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+    get:
+      tags: [Ingresos]
+      summary: Ingresos del usuario por rango
+      parameters: [ { $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' } ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Ingreso' } }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/presupuestos:
+    post:
+      tags: [Presupuestos]
+      summary: Definir presupuesto mensual (RF-07 · CA-12)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [monto]
+              properties: { monto: { type: integer, example: 2000000 } }
+      responses:
+        '201': { description: Presupuesto guardado (mes, anio, monto) }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/presupuestos/alertas:
+    get:
+      tags: [Presupuestos]
+      summary: Porcentaje gastado y alertas del mes (RF-08, RF-09, RF-10 · CA-04, CA-05, CA-25)
+      responses:
+        '200': { description: porcentajeGastado, alertasActivas (mensuales y por categoría) y estado por categoría }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/presupuestos/categorias:
+    post:
+      tags: [Presupuestos]
+      summary: Definir o actualizar el límite de una categoría en el mes actual (CFP-39 · CA-25)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LimiteSolicitud' }
+      responses:
+        '201': { description: Límite guardado, content: { application/json: { schema: { $ref: '#/components/schemas/Limite' } } } }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+        '422': { $ref: '#/components/responses/Error422' }
+    get:
+      tags: [Presupuestos]
+      summary: Límites del mes con gastado y porcentaje
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Limite' } }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/movimientos:
+    get:
+      tags: [Consultas y Dashboard]
+      summary: Ingresos y gastos por rango con totales (CFP-14 · RF-11 · CA-23)
+      parameters: [ { $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' } ]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Movimientos' } } } }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/dashboard/resumen:
+    get:
+      tags: [Consultas y Dashboard]
+      summary: Ingresos, egresos y diferencia (CFP-19, CFP-21 · CA-24)
+      parameters: [ { $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' } ]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  desde: { type: string, format: date }
+                  hasta: { type: string, format: date }
+                  ingresos: { type: integer }
+                  egresos: { type: integer }
+                  diferencia: { type: integer }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+  /api/dashboard/categorias:
+    get:
+      tags: [Consultas y Dashboard]
+      summary: Monto y porcentaje por categoría (CFP-20, CFP-21 · CA-24)
+      parameters: [ { $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' } ]
+      responses:
+        '200':
+          description: OK (porcentaje 0.0 si no hay egresos)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  desde: { type: string, format: date }
+                  hasta: { type: string, format: date }
+                  totalEgresos: { type: integer }
+                  categorias:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        categoria: { $ref: '#/components/schemas/CodigoCategoria' }
+                        monto: { type: integer }
+                        porcentaje: { type: number }
+        '400': { $ref: '#/components/responses/Error400' }
+        '401': { $ref: '#/components/responses/Error401' }
+components:
+  securitySchemes:
+    basicAuth: { type: http, scheme: basic }
+  parameters:
+    desde: { name: desde, in: query, required: false, schema: { type: string, format: date }, description: Inicio del rango (inclusivo); se envía junto con hasta }
+    hasta: { name: hasta, in: query, required: false, schema: { type: string, format: date }, description: Fin del rango (inclusivo); se envía junto con desde }
+  responses:
+    Error400: { description: Dato faltante o inválido, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+    Error401: { description: Falta autenticación o credenciales inválidas }
+    Error422: { description: Categoría inexistente, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  schemas:
+    Error:
+      type: object
+      properties: { message: { type: string, example: El rango de fechas no es válido } }
+    CodigoCategoria:
+      type: string
+      enum: [ALIMENTACION, TRANSPORTE, ENTRETENIMIENTO, HOGAR, OTROS]
+    Categoria:
+      type: object
+      properties: { codigo: { $ref: '#/components/schemas/CodigoCategoria' }, nombre: { type: string } }
+    RegistroUsuario:
+      type: object
+      required: [nombreCompleto, correo, cedula, telefono, contrasena]
+      properties:
+        nombreCompleto: { type: string, maxLength: 150, example: Ana Pérez }
+        correo: { type: string, format: email, maxLength: 254, example: ana@example.com }
+        cedula: { type: string, maxLength: 20, example: '1000000001' }
+        telefono: { type: string, maxLength: 20, example: '3001234567' }
+        contrasena: { type: string, format: password, example: UnaClaveSegura1! }
+    Usuario:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        nombreCompleto: { type: string }
+        correo: { type: string }
+        cedula: { type: string }
+        telefono: { type: string }
+    GastoSolicitud:
+      type: object
+      required: [monto, categoria, fecha]
+      properties:
+        monto: { type: integer, minimum: 1, example: 50000 }
+        categoria: { $ref: '#/components/schemas/CodigoCategoria' }
+        fecha: { type: string, format: date }
+        nota: { type: string, maxLength: 200 }
+    Gasto:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        monto: { type: integer }
+        categoria: { $ref: '#/components/schemas/CodigoCategoria' }
+        fecha: { type: string, format: date }
+        nota: { type: string }
+        totalMes: { type: integer }
+        totalCategoria: { type: integer }
+        fechaRegistro: { type: string, format: date-time }
+    IngresoSolicitud:
+      type: object
+      required: [monto, fecha]
+      properties:
+        monto: { type: integer, minimum: 1, example: 1500000 }
+        fecha: { type: string, format: date }
+        nota: { type: string, maxLength: 200 }
+    Ingreso:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        tipo: { type: string, example: INGRESO }
+        monto: { type: integer }
+        fecha: { type: string, format: date }
+        nota: { type: string }
+        fechaRegistro: { type: string, format: date-time }
+    LimiteSolicitud:
+      type: object
+      required: [categoria, montoLimite]
+      properties:
+        categoria: { $ref: '#/components/schemas/CodigoCategoria' }
+        montoLimite: { type: integer, minimum: 1, example: 200000 }
+    Limite:
+      type: object
+      properties:
+        categoria: { $ref: '#/components/schemas/CodigoCategoria' }
+        mes: { type: integer }
+        anio: { type: integer }
+        montoLimite: { type: number, description: 'Hoy sale con dos decimales (problema conocido #1)' }
+        gastado: { type: integer }
+        porcentajeGastado: { type: number }
+    Movimiento:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        tipo: { type: string, enum: [INGRESO, GASTO] }
+        monto: { type: integer }
+        fecha: { type: string, format: date }
+        categoria: { type: string, nullable: true }
+        nota: { type: string }
+    Movimientos:
+      type: object
+      properties:
+        desde: { type: string, format: date }
+        hasta: { type: string, format: date }
+        movimientos: { type: array, items: { $ref: '#/components/schemas/Movimiento' } }
+        totalIngresos: { type: integer }
+        totalEgresos: { type: integer }
+        diferencia: { type: integer }
