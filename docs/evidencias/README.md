@@ -8,8 +8,8 @@
 
 ## Resumen de Ejecución Global
 - **Peticiones ejecutadas:** 37
-- **Verificaciones (Assertions):** [X] passed / 0 failed (100% PASS)
-- **Resumen visual:** Ver `runner-resumen.png`
+- **Verificaciones (Assertions):** [52] passed / 0 failed (100% PASS)
+- **Resumen visual:** Ver `EVIDENCIA 1 a EVIDENCIA 8`
 - **Exportación cruda:** Ver `resultados-cp25-cp40.json`
 
 ## Índice de Capturas por Caso de Prueba (CP-25 a CP-40)
@@ -25,7 +25,7 @@
 | **CP-31** | Consultar movimientos por rango con totales (HTTP 200) | PASS | `captura-cp31.png` |
 | **CP-32** | Consultar movimientos con rango invertido / solo `desde` (HTTP 400) | PASS | `captura-cp32.png` |
 | **CP-33** | Resumen del Dashboard financiero (HTTP 200) | PASS | `captura-cp33.png` |
-| **CP-34** | Distribución y porcentajes por categoría en Dashboard (HTTP 200) | PASS | `captura-cp34.png` |
+| **CP-34** | Distribución y porcentajes por categoría en Dashboard (HTTP 200) | PASS | `captura-cp34.jpg` |
 | **CP-35** | Configurar límite de presupuesto por categoría (HTTP 201) | PASS | `captura-cp35.png` |
 | **CP-36** | Límite inválido: categoría inexistente / monto en 0 (HTTP 422) | PASS | `captura-cp36.png` |
 | **CP-37** | Generación de alerta preventiva nivel 70 con sugerencia (HTTP 200/201) | PASS | `captura-cp37.png` |
