@@ -191,9 +191,92 @@ Registrar:
 - Fecha de ejecución.
 - Responsable de la prueba.
 - Datos de entrada.
+
+
+---
+
+## 4. Flujo de pruebas del Sprint 3 — Cierre MVP (CP-25 a CP-40)
+
+### 4.1 Usuarios (`POST /api/usuarios` y `GET /api/usuarios/me`)
+```bash
+# CP-25: Registrar usuario válido (Público, sin -u) -> Esperado: 201 Created sin contrasenaHash
+curl -i -X POST http://localhost:8080/api/usuarios \
+  -H "Content-Type: application/json" \
+  -d '{"nombreCompleto": "Ana Pérez", "correo": "ana@example.com", "cedula": "1000000001", "telefono": "3001234567", "contrasena": "UnaClaveSegura1!"}'
+
+# CP-26: Registro inválido (sin teléfono) -> Esperado: 400 Bad Request
+curl -i -X POST http://localhost:8080/api/usuarios \
+  -H "Content-Type: application/json" \
+  -d '{"nombreCompleto": "Sin Tel", "correo": "sintel@example.com", "cedula": "1000000002", "contrasena": "UnaClaveSegura1!"}'
+
+# CP-27: Registro duplicado (mismo correo o cédula) -> Esperado: 409 Conflict
+curl -i -X POST http://localhost:8080/api/usuarios \
+  -H "Content-Type: application/json" \
+  -d '{"nombreCompleto": "Ana Pérez", "correo": "ana@example.com", "cedula": "1000000001", "telefono": "3001234567", "contrasena": "UnaClaveSegura1!"}'
+
+# CP-28: Consultar datos propios -> Esperado: 200 OK
+curl -i -u ana@example.com:UnaClaveSegura1! -X GET http://localhost:8080/api/usuarios/me
 - Resultado esperado.
 - Resultado obtenido.
 - Estado: PASÓ / FALLÓ.
 - Captura de pantalla correspondiente.
 
 Los resultados deberán utilizarse como evidencia del proceso de Calidad e Integración del Sprint 2.
+
+# CP-29: Registrar ingreso válido -> Esperado: 201 Created
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X POST http://localhost:8080/api/ingresos \
+  -H "Content-Type: application/json" \
+  -d '{"monto": 1500000, "fecha": "2026-11-26", "nota": "Pago de nómina"}'
+
+# CP-30: Registrar ingreso inválido (monto en 0) -> Esperado: 400 Bad Request
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X POST http://localhost:8080/api/ingresos \
+  -H "Content-Type: application/json" \
+  -d '{"monto": 0, "fecha": "2026-11-26", "nota": "Ingreso inválido"}'
+
+
+# CP-31: Consultar movimientos en rango válido -> Esperado: 200 OK con INGRESO/GASTO y totales
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X GET "http://localhost:8080/api/movimientos?desde=2026-11-01&hasta=2026-11-30"
+
+# CP-32: Consultar movimientos con rango inválido (desde > hasta) -> Esperado: 400 Bad Request
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X GET "http://localhost:8080/api/movimientos?desde=2026-11-30&hasta=2026-11-01"
+
+
+# CP-33: Resumen de ingresos, egresos y diferencia -> Esperado: 200 OK
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X GET "http://localhost:8080/api/dashboard/resumen?desde=2026-11-01&hasta=2026-11-30"
+
+# CP-34: Distribución por categorías (monto y porcentaje) -> Esperado: 200 OK (0.0 si no hay egresos)
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X GET "http://localhost:8080/api/dashboard/categorias?desde=2026-11-01&hasta=2026-11-30"
+
+
+# CP-35: Definir presupuesto válido para categoría -> Esperado: 201 Created
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X POST http://localhost:8080/api/presupuestos/categorias \
+  -H "Content-Type: application/json" \
+  -d '{"categoria": "ENTRETENIMIENTO", "montoLimite": 200000}'
+
+# CP-36a: Categoría inexistente -> Esperado: 422 Unprocessable Entity
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X POST http://localhost:8080/api/presupuestos/categorias \
+  -H "Content-Type: application/json" \
+  -d '{"categoria": "INEXISTENTE", "montoLimite": 200000}'
+
+# CP-36b: Monto límite en 0 -> Esperado: 400 Bad Request
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X POST http://localhost:8080/api/presupuestos/categorias \
+  -H "Content-Type: application/json" \
+  -d '{"categoria": "ENTRETENIMIENTO", "montoLimite": 0}'
+
+# CP-37: Alcanzar 70% ($140.000) y validar alerta en GET /api/presupuestos/alertas (sin duplicar)
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X POST http://localhost:8080/api/gastos \
+  -H "Content-Type: application/json" \
+  -d '{"monto": 140000, "categoriaId": 4, "fecha": "2026-11-26", "nota": "Cine y salidas"}'
+
+curl -i -u a@ejemplo.invalid:<CONTRASEÑA> -X GET http://localhost:8080/api/presupuestos/alertas
+
+
+# CP-38: Acceso sin credenciales -> Esperado: 401 Unauthorized
+curl -i -X GET http://localhost:8080/api/usuarios/me
+curl -i -X GET "http://localhost:8080/api/movimientos?desde=2026-11-01&hasta=2026-11-30"
+curl -i -X GET "http://localhost:8080/api/dashboard/resumen?desde=2026-11-01&hasta=2026-11-30"
+
+# CP-39: Aislamiento entre usuarios (Usuario B solo ve sus datos) -> Esperado: 200 OK sin datos de A
+curl -i -u b@ejemplo.invalid:<CONTRASEÑA> -X GET http://localhost:8080/api/ingresos
+curl -i -u b@ejemplo.invalid:<CONTRASEÑA> -X GET "http://localhost:8080/api/movimientos?desde=2026-11-01&hasta=2026-11-30"
+curl -i -u b@ejemplo.invalid:<CONTRASEÑA> -X GET http://localhost:8080/api/presupuestos/categorias
