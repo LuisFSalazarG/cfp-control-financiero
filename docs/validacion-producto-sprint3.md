@@ -3,8 +3,8 @@
 **Responsable:** Luis Eduardo García Vázquez
 **Sprint:** EQUIPO-03 · Sprint 3 · Cierre MVP
 **Fecha de preparación:** 26/11/2026
-**Última actualización:** 07/12/2026
-**Estado:** las 8 historias están integradas en `develop` (06/12) y cumplen sus criterios por revisión de código y CI en verde; la ejecución funcional contra la API la realiza Calidad (CP-25 a CP-40)
+**Última actualización:** 08/12/2026
+**Estado:** las 8 historias están integradas en `develop` (06/12), cumplen sus criterios por revisión de código y CI en verde, y Calidad las verificó el 07/12 (CP-25 a CP-40: 16 casos PASÓ, 52 verificaciones, 0 fallidas)
 
 ## Alcance de la validación
 
@@ -111,14 +111,15 @@ Observaciones de la revisión:
 - [x] Los resultados coinciden con los contratos y los criterios de aceptación (revisión de código de Producto).
 - [x] Las 5 diferencias encontradas por Producto están cerradas.
 - [x] El PR de CFP-34 fue revisado y aprobado (#19, unido el 04/12).
-- [ ] QA ejecutó los casos CP-25 a CP-40 con evidencia en `docs/evidencias/CFP-37/`.
-- [ ] Los totales se verificaron contra los movimientos registrados y el aislamiento entre usuarios (CP-31 a CP-36).
-- [ ] No quedan defectos críticos o altos abiertos.
+- [x] QA ejecutó los casos CP-25 a CP-40 con evidencia en [docs/evidencias](evidencias/README.md) (07/12).
+- [x] Los totales y el aislamiento entre usuarios se verificaron (CP-31 a CP-34 y CP-39, resultado PASÓ).
+- [x] No quedan defectos críticos o altos abiertos (sin reportes en la ejecución de Calidad).
 - [ ] El acta de revisión fue firmada por el equipo.
 
 ## Evidencias
 
-La evidencia de la ejecución funcional (esperado, obtenido, resultado y captura o log
-por caso) la entrega Calidad en `docs/evidencias/CFP-37/`. Cuando esté disponible se
-marcan las casillas pendientes de la sección anterior y se actualiza el
-[acta de revisión](acta-revision-sprint3.md).
+La ejecución funcional de Calidad quedó en [docs/evidencias](evidencias/README.md):
+capturas por caso, el resumen de resultados y la exportación de Postman
+(`resultados-cp25-cp40.json`). Se evaluó `develop` en el commit `d0b9234`; los PR
+#26 (`montoLimite` entero) y #27 (credenciales en cada petición) se unieron después
+y quedan como seguimiento en el [acta de cierre](acta-revision-sprint3.md).
